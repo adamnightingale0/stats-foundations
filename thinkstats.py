@@ -5,7 +5,7 @@ Copyright 2024 Allen B. Downey
 License: GNU GPLv3 http://www.gnu.org/licenses/gpl.html
 
 """
-
+from os.path import basename, exists
 import bisect
 import re
 
@@ -99,6 +99,14 @@ def add_method_to(args, cell):
     if old_func is not None:
         namespace[func_name] = old_func
 
+
+def download(url):
+    filename = basename(url)
+    if not exists(filename):
+        from urllib.request import urlretrieve
+
+        local, _ = urlretrieve(url, filename)
+        print("Downloaded " + local)
 
 def expect_error(line, cell):
     """Execute a cell and display the traceback if it raises an exception.
